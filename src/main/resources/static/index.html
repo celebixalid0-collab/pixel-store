@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pixel Store | Gaming Gear</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container navigation">
+
+        <a href="#" class="logo">
+            PIXEL<span>STORE</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#inventory">Gaming Gear</a>
+            <a href="#partners">Aslan Tech</a>
+        </nav>
+        <div class="account-tools">
+            <a id="signin" href="/login">Admin login</a>
+            <form id="signout" method="post" action="/logout" hidden>
+                <input type="hidden" name="_csrf">
+                <button type="submit">Log out</button>
+            </form>
+
+        <button class="primary" id="addBtn" hidden>
+            + Add Product
+        </button>
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                // GAMING EQUIPMENT
+            </div>
+
+            <h1>
+                UPGRADE
+                <br>
+                YOUR <span>GAME.</span>
+            </h1>
+
+            <p>
+                Discover gaming accessories, precision
+                peripherals and hardware built for players.
+            </p>
+
+            <a href="#inventory" class="primary">
+                Explore Collection →
+            </a>
+
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+
+            <div class="glow"></div>
+
+            <svg viewBox="0 0 400 300"
+                 class="controller-art">
+
+                <path d="M110 75
+                         Q75 75 60 120
+                         L32 215
+                         Q20 270 70 255
+                         L125 205
+                         L275 205
+                         L330 255
+                         Q380 270 368 215
+                         L340 120
+                         Q325 75 290 75
+                         L245 75
+                         Q200 95 155 75 Z"
+                      fill="#151515"
+                      stroke="#ff6b00"
+                      stroke-width="5"/>
+
+                <path d="M100 110 H120 V130
+                         H140 V150 H120 V170
+                         H100 V150 H80 V130
+                         H100 Z"
+                      fill="#ff6b00"/>
+
+                <circle cx="290" cy="112" r="11"
+                        fill="#ff6b00"/>
+
+                <circle cx="317" cy="140" r="11"
+                        fill="#ff9d47"/>
+
+                <circle cx="290" cy="168" r="11"
+                        fill="#ff6b00"/>
+
+                <circle cx="263" cy="140" r="11"
+                        fill="#ff9d47"/>
+
+                <circle cx="165" cy="176" r="21"
+                        fill="#272727"
+                        stroke="#ff6b00"
+                        stroke-width="3"/>
+
+                <circle cx="235" cy="176" r="21"
+                        fill="#272727"
+                        stroke="#ff6b00"
+                        stroke-width="3"/>
+
+                <rect x="176" y="115"
+                      width="48" height="10"
+                      rx="5" fill="#ff6b00"/>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+    <section class="statistics">
+
+        <div class="stat">
+            <span>OUR PRODUCTS</span>
+            <strong id="localCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>PARTNER PRODUCTS</span>
+            <strong id="externalCount">—</strong>
+        </div>
+
+        <div class="stat">
+            <span>TOTAL LOCAL STOCK</span>
+            <strong id="stockCount">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>ASLAN TECH API</span>
+            <strong id="connection">Checking...</strong>
+        </div>
+
+    </section>
+
+    <section class="filters">
+
+        <input type="search"
+               id="search"
+               placeholder="Search gaming gear..."
+               aria-label="Search products">
+
+        <select id="categoryFilter"
+                aria-label="Filter by category">
+            <option value="all">All Categories</option>
+        </select>
+
+        <select id="sort"
+                aria-label="Sort products">
+            <option value="default">Sort Products</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A-Z</option>
+        </select>
+
+    </section>
+
+    <section id="inventory" class="collection">
+
+        <div class="section-title">
+
+            <div>
+                <span class="label">01 / PIXEL STORE</span>
+                <h2>Our Gaming Gear</h2>
+                <p>Products from our own inventory.</p>
+            </div>
+
+            <span class="badge">Local Database</span>
+
+        </div>
+
+        <div class="grid" id="localProducts">
+            <div class="message">Loading products...</div>
+        </div>
+
+    </section>
+
+    <section id="partners" class="collection">
+
+        <div class="section-title">
+
+            <div>
+                <span class="label">02 / PARTNER</span>
+                <h2>Aslan Tech Products</h2>
+                <p>
+                    External products retrieved through
+                    our partner's REST API.
+                </p>
+            </div>
+
+            <span class="badge partner-badge">
+                External API
+            </span>
+
+        </div>
+
+        <div class="grid" id="externalProducts">
+            <div class="message">
+                Connecting to Aslan Tech...
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<dialog id="modal">
+
+    <div class="modal-body">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">Add Product</h2>
+
+            <button type="button"
+                    id="closeBtn"
+                    aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+            <label for="name">Product Name</label>
+            <input id="name"
+                   type="text"
+                   maxlength="150"
+                   required>
+
+            <label for="category">Category</label>
+
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option>Gaming Mouse</option>
+                <option>Keyboard</option>
+                <option>Headset</option>
+                <option>Monitor</option>
+                <option>Controller</option>
+                <option>Gaming Chair</option>
+                <option>Microphone</option>
+                <option>Webcam</option>
+                <option>Mouse Pad</option>
+                <option>Accessories</option>
+                <option>Other</option>
+            </select>
+
+            <div class="form-row">
+
+                <div>
+                    <label for="price">Price (USD)</label>
+                    <input id="price"
+                           type="number"
+                           min="0.01"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div>
+                    <label for="stock">Stock</label>
+                    <input id="stock"
+                           type="number"
+                           min="0"
+                           step="1"
+                           required>
+                </div>
+
+            </div>
+
+            <label for="imageUrl">Image URL</label>
+
+            <input id="imageUrl"
+                   type="url"
+                   maxlength="1000"
+                   placeholder="https://example.com/image.jpg">
+
+            <label for="description">Description</label>
+
+            <textarea id="description"
+                      rows="4"
+                      maxlength="2000"></textarea>
+
+            <p id="formError" role="alert"></p>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        id="cancelBtn"
+                        class="secondary">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="primary">
+                    Save Product
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div>
+            <div class="logo">
+                PIXEL<span>STORE</span>
+            </div>
+            <p>Gaming Equipment & Accessories</p>
+        </div>
+
+        <div>
+            <p>Developed by Khalid Chalabi</p>
+            <p>Vistula University</p>
+        </div>
+
+        <div>
+            <p>REST API Integration</p>
+            <p>Partner: Aslan Tech</p>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
